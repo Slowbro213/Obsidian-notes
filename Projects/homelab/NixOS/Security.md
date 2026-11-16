@@ -20,7 +20,7 @@ It's fairly small compared to my other files so far, but each section is importa
     };
   };
 ```
-This enables OpenSSH on my machines, which lets me access a remote shell for any maintenance work I might want to perform on my nodes or for using `nixos-rebuild-switch`. The settings defined there make it so logging in with SSH and using a password to authenticate is impossible. The only way to log in is if your machine has the correct SSH key, and stealing SSH keys is a whole lot harder than stealing some password short enough for me to remember. Root login is also not permitted, so that if anyone does manage to log in, it would have to be the `slowking` user, who needs a password to use sudo, introducing multiple layers of defense into this setup. There is one user who doesn't need a password for sudo, and that's the `deploy` user, but since only one machine has the SSH keys for that user, that makes logging in as that user a lot harder for an attacker.
+This enables OpenSSH on my machines, which lets me access a remote shell for any maintenance work I might want to perform on my nodes or for using `nixos-rebuild switch`. The settings defined there make it so logging in with SSH and using a password to authenticate is impossible. The only way to log in is if your machine has the correct SSH key, and stealing SSH keys is a whole lot harder than stealing some password short enough for me to remember. Root login is also not permitted, so that if anyone does manage to log in, it would have to be the `slowking` user, who needs a password to use sudo, introducing multiple layers of defense into this setup. There is one user who doesn't need a password for sudo, and that's the `deploy` user, but since only one machine has the SSH keys for that user, that makes logging in as that user a lot harder for an attacker.
 
 ```nix
   services.fail2ban = {
@@ -41,7 +41,7 @@ This line enables [AppArmor](https://www.apparmor.net/) which extends the tradit
   systemd.coredump.enable = false;
 ```
 
-Disabling systemd's core dump handling prevents secrets present within the memory of processes from being leaked in log files after a process crash. Core dumps are useful for figuring out why a process crashed, but this is a trade-off worth making.
+Disabling systemd's core dump handling prevents secrets present within the memory of processes from being leaked in dump files after a process crash. Core dumps are useful for figuring out why a process crashed, but this is a trade-off worth making.
 
 ```nix
   security.pam.loginLimits = [

@@ -17,7 +17,7 @@ Apart from the extra flags, the rest is actually very simple:
     ...
 ```
 
-All we have to do is enable the `services.k3s` config, set the role we desire (server or agent, the former being the control plane node and the latter being a worker node), and give the path to the file that will contain the token. In our case, this is the path to the file that will contain the decrypted token after the VM has been provided with its secrets. NixOS does the rest.
+All we have to do is enable the `services.k3s` config, set the role we desire (server or agent, the former being the control plane node and the latter being a worker node), and give the path to the file that will contain the token. In our case, this is the path to the file that will contain the decrypted token after the node has been provided with its secrets. NixOS does the rest.
 
 The `k3s-server.nix` module is to be imported only by specific hosts that will act as control plane nodes. Host-specific Nix configs are explained in [[Projects/homelab/NixOS/Hosts|Hosts]], but for now it's sufficient to know that the `cachyos` host is the sole user of this module. Despite having just one user, it exists independently of the host's module, in case other hosts wish to import it as well in the future.
 
@@ -54,7 +54,7 @@ These three provide the node in the cluster with a name, an IP address, and the 
       "--tls-san=k3s.gentoo.lan"
 ```
 
-The above flags deal with TLS and certificates. Whenever a client talks to a server, the client generally wants to make sure that they really are talking to the person they intend to talk to, and that what is said between them remains anonymous. The internet has solved this problem through [asymmetric encryption](https://www.geeksforgeeks.org/computer-networks/what-is-asymmetric-encryption/) and certificates. Certificates contain information about who they represent and a signature from a trusted authority confirming that the certificate is legit. Information about the host used to be just a CN (Common Name), which held the hostname of the server, but today TLS uses the SAN (Subject Alternative Name) field, which can hold a list of DNS names or IP addresses, to verify the host. When k3s boots for the first time, it generates a CA (Certificate Authority), which then issues a certificate for the API server. This generated certificate contains the following names and IP addresses:
+The above flags deal with TLS and certificates. Whenever a client talks to a server, the client generally wants to make sure that they really are talking to the person they intend to talk to, and that what is said between them remains private. The internet has solved this problem through [asymmetric encryption](https://www.geeksforgeeks.org/computer-networks/what-is-asymmetric-encryption/) and certificates. Certificates contain information about who they represent and a signature from a trusted authority confirming that the certificate is legit. Information about the host used to be just a CN (Common Name), which held the hostname of the server, but today TLS uses the SAN (Subject Alternative Name) field, which can hold a list of DNS names or IP addresses, to verify the host. When k3s boots for the first time, it generates a CA (Certificate Authority), which then issues a certificate for the API server. This generated certificate contains the following names and IP addresses:
 
 - `localhost`, `127.0.0.1` (for in-cluster components)
 - the node's auto-detected IP address and hostname
@@ -98,11 +98,11 @@ Let's go through everything one at a time:
   };
 ```
 
-The block above enables the `openiscsi` service, which exposes disks from one machine to the network for anyone else to access. It's how a Longhorn volume created on one machine can be accessed from a pod on another machine. `name = "iqn.2020-01.io.homelab:${config.networking.hostName}";` gives each of the hosts a unique and stable name (stable refers to a name that stays the same even after a reboot).
+The block above enables the `openiscsi` service, which lets a machine connect to disks exposed over the network and use them as if they were local disks. Longhorn uses it to attach its volumes to whichever node a pod is running on, so the pod just sees a normal disk. `name = "iqn.2020-01.io.homelab:${config.networking.hostName}";` gives each of the hosts a unique and stable name (stable refers to a name that stays the same even after a reboot).
 
-`boot.kernelmodules = [ "iscsi_tcp" "br_netfilter" "overlay" "dm_crypt" ];` enables the following kernel modules for my nodes:
+`boot.kernelModules = [ "iscsi_tcp" "br_netfilter" "overlay" "dm_crypt" ];` enables the following kernel modules for my nodes:
 
-- `iscsi_tcp` lets disks exposed via `openiscsi` be accessible through TCP.
+- `iscsi_tcp` lets `openiscsi` talk to those disks over TCP.
 - `br_netfilter` makes packets pass through the rules set by `iptables`, which can be controlled by `NetworkPolicies` resources.
 - `overlay` is used by container runtimes to manage filesystems. Containers will typically have a base filesystem from a given OS and then make edits to that filesystem so that the app(s) within that container can work. If you have many containers running the same base filesystem, having copies of these bases can be wasteful. `overlay` allows you to compose many filesystems by merging "lower" immutable base filesystems with "upper" edits to those base filesystems, essentially reusing the base FS without wastefully copying it.
 - `dm_crypt` functions as a layer between applications and the underlying disk. Whenever an app wants to write, `dm_crypt` will encrypt the contents before the write is given to the disk. Whenever an app wants to read, `dm_crypt` will first decrypt the contents retrieved from disk before serving them to the app. It does not enable encryption by default; it only enables the capability to use it. Encrypted Longhorn volumes need this module.
@@ -121,7 +121,7 @@ This installs a couple of useful tools.
   ];
 ```
 
-`systemd` supports managing files through declarative rules (hooray for Nix users!). The rules and their combinations are a bit lengthy to explain here. I myself don't know them; I have to Google them or ask AI to generate these rules, but I'll explain enough for you to understand what's going on here. The `systemd.tmpfiles.rules` option expects an array of strings, each of which is its own rule. A rule is created by a series of 7 arguments: Type, Path, Mode, User, Group, Age, Argument. Type refers to what we want to do. For example, `d` means "create if it does not exist". `L+` means "create a symbolic link if it does not exist". Path simply refers to the path we want to operate on. Mode sets the permissions of the path. User and Group set the owner and the group of that path. Age sets a time for when this path should be deleted, and Argument can mean different things depending on the Type supplied in the rule. `d` will always have the Argument `-`. When `L+` is present, the Argument will refer to the symlink target.
+`systemd` supports managing files through declarative rules (hooray for Nix users!). The rules and their combinations are a bit lengthy to explain here. I myself don't know them; I have to Google them or ask AI to generate these rules, but I'll explain enough for you to understand what's going on here. The `systemd.tmpfiles.rules` option expects an array of strings, each of which is its own rule. A rule is created by a series of 7 arguments: Type, Path, Mode, User, Group, Age, Argument. Type refers to what we want to do. For example, `d` means "create if it does not exist". `L+` means "create a symbolic link, replacing anything already at that path". Path simply refers to the path we want to operate on. Mode sets the permissions of the path. User and Group set the owner and the group of that path. Age sets a time for when this path should be deleted, and Argument can mean different things depending on the Type supplied in the rule. `d` will always have the Argument `-`. When `L+` is present, the Argument will refer to the symlink target.
 
 Knowing this, the above config block creates the two directories in the first two rows, and the other two rows create symbolic links from files in those directories to other directories. Packages installed using Nix usually sit under the `/nix/store` path, which means that a tool that needs a binary from a package won't find it in places where binaries are usually found in Linux. Therefore, a symbolic link for `iscsiadm` was needed.
 
@@ -143,7 +143,7 @@ Knowing this, the above config block creates the two directories in the first tw
   '';
 ```
 
-The block above creates a file, `registries.yaml`, with the specified content, which contains the credentials for `zot`. These credentials are needed by `containerd` in order to pull and use images stored within it. The contents of this file are in a format `containerd` can understand and contain the path to the file that will have the decrypted `zot` password.
+The block above creates a file, `registries.yaml`, with the specified content, which contains the credentials for `zot`. These credentials are needed by `containerd` in order to pull and use images stored within it. The contents of this file are in a format `containerd` can understand and will contain the decrypted `zot` password once `sops-nix` fills in the placeholder at activation.
 
 ```nix
   environment.etc."rancher/k3s/registries.yaml".source =
@@ -157,7 +157,7 @@ This puts the file we created at a path `k3s` expects.
     ../assets/gentoo-internal-ca.crt;
 ```
 
-This sets the TLS cert for Traefik, my current Kubernetes Ingress Controller. Like every other app in my cluster, `zot` sits behind the Ingress Controller when talking to processes outside of the cluster's existing pods, and that Ingress Controller needs to present a cert for TLS to be established. `containerd` needs `zot` in order to pull images, and for that connection to occur, `containerd` must trust the proxy sitting in front of `zot`.
+This provides the CA cert used to verify the TLS cert of Traefik, my current Kubernetes Ingress Controller. Like every other app in my cluster, `zot` sits behind the Ingress Controller when talking to processes outside of the cluster's existing pods, and that Ingress Controller needs to present a cert for TLS to be established. `containerd` needs `zot` in order to pull images, and for that connection to occur, `containerd` must trust the proxy sitting in front of `zot`.
 
 ---
 
