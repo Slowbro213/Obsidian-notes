@@ -136,6 +136,6 @@ And that is everything for the NixOS half of my homelab!
 
 ---
 
-← Previous: [[Projects/homelab/NixOS/Kubernetes Setup|Kubernetes Setup]]
+← Previous: [[Projects/homelab/NixOS/Kubernetes Setup|Kubernetes Setup]] | Next: [[Projects/homelab/Kubernetes|Kubernetes]] →
 
 [[Projects/homelab/Nixos|NixOS Overview]]
