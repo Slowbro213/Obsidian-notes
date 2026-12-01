@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Projects/homelab/Kubernetes.md",
+                "file": "Projects/homelab/NixOS/Secrets Management.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Kubernetes"
+              "title": "Secrets Management"
             }
           }
         ]
@@ -210,8 +210,11 @@
   },
   "active": "020dae942d055859",
   "lastOpenFiles": [
-    "Projects/homelab/Nixos.md",
+    "Projects/homelab/NixOS/Secrets Management.md.tmp.15591.f8276fc2d7b0",
     "Projects/homelab/Kubernetes.md",
+    "Projects/homelab/NixOS/Secrets Management.md.tmp.15591.1428e665511c",
+    "Projects/homelab/Kubernetes",
+    "Projects/homelab/Nixos.md",
     "Projects/homelab/Project Layout.md",
     "Demos/homelab/NixOS Secrets Management Demo.md",
     "Projects/homelab/NixOS/Secrets Management.md",
@@ -244,8 +247,6 @@
     "Projects/homelab/Nixos.md.tmp.885491.83c0d7a20645",
     "Projects/homelab/Nixos.md.tmp.885491.4957f38a0c77",
     "Projects/homelab/Nixos.md.tmp.885491.c731373990a1",
-    "Projects/homelab/Nixos.md.tmp.885491.554f47999c5f",
-    "Projects/homelab/Nixos.md.tmp.885491.fd44066fbf24",
     "Projects/homelab/SECRETS-GUIDE.md",
     "Demos/Untitled.md",
     "GDPR/Plans.md",
@@ -254,7 +255,6 @@
     "Excalidraw/Drawing 2026-07-08 19.38.19.excalidraw.md",
     "CKAD/Practice questions/HARD.md",
     "Untitled.md",
-    "CKAD/Practice questions/GAP.md",
-    "CKAD/Practice questions/Services.md"
+    "CKAD/Practice questions/GAP.md"
   ]
 }
