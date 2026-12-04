@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Projects/homelab/NixOS/Secrets Management.md",
+                "file": "Projects/homelab/Kubernetes/GitOps.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Secrets Management"
+              "title": "GitOps"
             }
           }
         ]
@@ -210,14 +210,27 @@
   },
   "active": "020dae942d055859",
   "lastOpenFiles": [
-    "Projects/homelab/NixOS/Secrets Management.md.tmp.15591.f8276fc2d7b0",
+    "Pasted image 20261204205907.png",
+    "Pasted image 20261204205838.png",
+    "Pasted image 20261204205803.png",
+    "Pasted image 20261204205403.png",
+    "Pasted image 20261204205107.png",
+    "Pasted image 20261204204920.png",
+    "Pasted image 20261204204520.png",
+    "Pasted image 20261204200027.png",
+    "Pasted image 20261204195952.png",
+    "Projects/homelab/Project Layout.md",
+    "Projects/homelab/Kubernetes/GitOps.md",
+    "Pasted image 20261204194055.png",
     "Projects/homelab/Kubernetes.md",
+    "Pasted image 20261204191842.png",
+    "Projects/homelab/NixOS/Entry Point.md",
+    "Projects/homelab/NixOS/Secrets Management.md",
+    "Projects/homelab/NixOS/Secrets Management.md.tmp.15591.f8276fc2d7b0",
     "Projects/homelab/NixOS/Secrets Management.md.tmp.15591.1428e665511c",
     "Projects/homelab/Kubernetes",
     "Projects/homelab/Nixos.md",
-    "Projects/homelab/Project Layout.md",
     "Demos/homelab/NixOS Secrets Management Demo.md",
-    "Projects/homelab/NixOS/Secrets Management.md",
     "Projects/homelab/Homelab.md",
     "Projects/homelab/NixOS/Laptop Configuration.md",
     "Projects/homelab/NixOS/Performance.md",
@@ -226,27 +239,15 @@
     "Projects/homelab/NixOS/Networking.md",
     "Projects/homelab/NixOS/Kubernetes Setup.md",
     "Projects/homelab/NixOS/Hosts.md",
-    "Projects/homelab/NixOS/Entry Point.md",
     "Projects/homelab/NixOS",
-    "Pasted image 20261110153419.png",
-    "Pasted image 20261110152617.png",
-    "Pasted image 20261028214359.png",
     "GDPR/Notes.md",
     "GDPR/Definitions.md",
-    "Pasted image 20261027220654.png",
-    "Pasted image 20261027214552.png",
-    "Pasted image 20261023161910.png",
-    "Pasted image 20261023161900.png",
-    "Pasted image 20261023161834.png",
-    "Pasted image 20261021210916.png",
-    "Pasted image 20261021162533.png",
     "Projects/homelab/Nixos.md.tmp.885491.70f10c985dfd",
     "Projects/homelab/Nixos.md.tmp.885491.261826b3210e",
     "Projects/homelab/Nixos.md.tmp.885491.02f4d77328e4",
     "Projects/homelab/Nixos.md.tmp.885491.b7b244027222",
     "Projects/homelab/Nixos.md.tmp.885491.83c0d7a20645",
     "Projects/homelab/Nixos.md.tmp.885491.4957f38a0c77",
-    "Projects/homelab/Nixos.md.tmp.885491.c731373990a1",
     "Projects/homelab/SECRETS-GUIDE.md",
     "Demos/Untitled.md",
     "GDPR/Plans.md",
@@ -254,7 +255,6 @@
     "Excalidraw/Drawing 2026-08-04 19.04.35.excalidraw.md",
     "Excalidraw/Drawing 2026-07-08 19.38.19.excalidraw.md",
     "CKAD/Practice questions/HARD.md",
-    "Untitled.md",
-    "CKAD/Practice questions/GAP.md"
+    "Untitled.md"
   ]
 }
