@@ -2,11 +2,6 @@
 
 GitOps is an approach to handling and managing infrastructure with Git as the single source of truth. This requires a tool which will transform the declarations stored within Git into reality. In our NixOS section, this tool was a manual command I ran from my workstation; for Kubernetes that tool is ArgoCD.
 
-(Screenshot of the ArgoCD GUI)
-
-![[Pasted image 20261204191842.png]] 
-
-
 ArgoCD works by watching Application Resources, a custom resource (defined by a CRD, Custom Resource Definition) which points to a Git source somewhere and a path within that Git repo. ArgoCD then takes that source, sees the desired state as given by the source and the actual state as given by the Kubernetes API and reconciles the two. In my ArgoCD setup, the reconciler periodically watches the source specified within an Application for changes, and tries to apply the diff if there is any. But if the definition of an Application changes, ArgoCD doesn't do anything to watch THOSE changes on its own unless the definition of an Application is also present in the source of another Application. This creates a problem if you want to manage Applications through Git and not just the sources specified within the Applications, since any manual change to an Application would require a manual `kubectl apply -f` command. We can solve this issue through the App of Apps approach, where every app in our cluster exists in the source of a root app, which is the only app that needs manual creation and that (optimally) doesn't need to ever change. The root app for our cluster is the following:
 
 `clusters/gentoo/root-app.yaml`
@@ -53,3 +48,17 @@ Here they are in order:
 
 `apps/whoami/ingress.yaml`
 ![[Pasted image 20261204205907.png]]
+
+Applications of the cluster show up in the GUI like so:
+
+(Screenshot of the ArgoCD GUI) 
+![[Pasted image 20261204191842.png]]
+
+Within the Application we can see what kind of Resources are being managed by the app:
+
+(Screenshot of the `whoami` app)
+![[Pasted image 20261205092029.png]]
+
+It can also present us with a chart showing how the network flows within our cluster about this app!
+
+![[Pasted image 20261205092150.png]]

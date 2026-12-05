@@ -14,3 +14,10 @@ You may have noticed that many of these problems arise when trying to manage ser
 
 Everything I have running on Kubernetes is managed by Argo CD, from apps exposed to the internet to monitoring tools and databases. This section will be more about what I am using Kubernetes and Argo CD for, rather than how they themselves work (unlike the NixOS section), so expect higher-level explanations.
 
+## Chapters
+
+1. [[Projects/homelab/Kubernetes/GitOps|GitOps]]
+
+---
+
+← Previous: [[Projects/homelab/NixOS/Hosts|Hosts]] | Next: [[Projects/homelab/Kubernetes/GitOps|GitOps]] →
