@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Projects/homelab/Kubernetes/Persistent Volumes.md",
+                "file": "Projects/homelab/Kubernetes/Networking and Access.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Persistent Volumes"
+              "title": "Networking and Access"
             }
           }
         ],
@@ -225,18 +225,20 @@
   },
   "active": "f665b98aebde5a88",
   "lastOpenFiles": [
+    "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.6e680e3c333d",
+    "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.a8f61228434a",
+    "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.c8455ba61c4b",
+    "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.7fa93688fa38",
+    "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.f3ddc3705d48",
+    "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.dedf3de4d775",
+    "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.86bcfa254486",
+    "Projects/homelab/Kubernetes/Persistent Volumes.md",
+    "Projects/homelab/Kubernetes/GitOps.md",
     "Projects/homelab/Kubernetes/Networking and Access.md",
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.b03124528580",
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.fa10c0d192aa",
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.621b4ae6b1c5",
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.3b607f25d4f1",
-    "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.b75b4b0820b4",
-    "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.5c94479928d4",
-    "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.403684ca4826",
-    "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.b6e94e47f778",
-    "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.5b5595d7812e",
-    "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.7c57235bfacc",
-    "Projects/homelab/Kubernetes/Persistent Volumes.md",
     "Projects/homelab/NixOS/Kubernetes Setup.md",
     "Pasted image 20261205160818.png",
     "Pasted image 20261205144630.png",
@@ -254,7 +256,6 @@
     "Projects/homelab/NixOS/Secrets Management.md",
     "Projects/homelab/NixOS/Hosts.md",
     "Projects/homelab/NixOS/Networking.md",
-    "Projects/homelab/Kubernetes/GitOps.md",
     "Pasted image 20261205092150.png",
     "Demos/homelab/NixOS Secrets Management Demo.md",
     "Projects/homelab/Kubernetes.md",
