@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Projects/homelab/Kubernetes/Networking and Access.md",
+                "file": "Projects/homelab/Kubernetes/Security.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Networking and Access"
+              "title": "Security"
             }
           }
         ]
@@ -210,6 +210,19 @@
   },
   "active": "f665b98aebde5a88",
   "lastOpenFiles": [
+    "Projects/homelab/Kubernetes/Networking and Access.md",
+    "Projects/homelab/Kubernetes/Security.md",
+    "Pasted image 20261208223303.png",
+    "Pasted image 20261208222619.png",
+    "Projects/homelab/Kubernetes/GitOps.md",
+    "Projects/homelab/NixOS/Security.md",
+    "Projects/homelab/NixOS/Performance.md",
+    "Projects/homelab/NixOS/Secrets Management.md",
+    "Projects/homelab/NixOS/Networking.md",
+    "Projects/homelab/NixOS/Laptop Configuration.md",
+    "Projects/homelab/NixOS/Kubernetes Setup.md",
+    "Projects/homelab/NixOS/Hosts.md",
+    "Projects/homelab/Kubernetes/Persistent Volumes.md",
     "Pasted image 20261208162437.png",
     "Pasted image 20261208162300.png",
     "Pasted image 20261208161404.png",
@@ -218,9 +231,6 @@
     "Pasted image 20261208141846.png",
     "Pasted image 20261208141831.png",
     "Pasted image 20261208141811.png",
-    "Pasted image 20261208141728.png",
-    "Pasted image 20261208141658.png",
-    "Pasted image 20261208141640.png",
     "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.6e680e3c333d",
     "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.a8f61228434a",
     "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.c8455ba61c4b",
@@ -228,20 +238,10 @@
     "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.f3ddc3705d48",
     "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.dedf3de4d775",
     "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.86bcfa254486",
-    "Projects/homelab/Kubernetes/Persistent Volumes.md",
-    "Projects/homelab/Kubernetes/GitOps.md",
-    "Projects/homelab/Kubernetes/Networking and Access.md",
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.b03124528580",
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.fa10c0d192aa",
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.621b4ae6b1c5",
-    "Projects/homelab/NixOS/Kubernetes Setup.md",
-    "Projects/homelab/NixOS/Laptop Configuration.md",
     "Projects/homelab/NixOS/Common Configuration.md",
-    "Projects/homelab/NixOS/Performance.md",
-    "Projects/homelab/NixOS/Security.md",
-    "Projects/homelab/NixOS/Secrets Management.md",
-    "Projects/homelab/NixOS/Hosts.md",
-    "Projects/homelab/NixOS/Networking.md",
     "Demos/homelab/NixOS Secrets Management Demo.md",
     "Projects/homelab/Kubernetes.md",
     "Projects/homelab/Project Layout.md",
@@ -254,7 +254,6 @@
     "Demos/Untitled.md",
     "GDPR/Plans.md",
     "().md",
-    "Excalidraw/Drawing 2026-08-04 19.04.35.excalidraw.md",
-    "Excalidraw/Drawing 2026-07-08 19.38.19.excalidraw.md"
+    "Excalidraw/Drawing 2026-08-04 19.04.35.excalidraw.md"
   ]
 }

@@ -135,8 +135,7 @@ The Pod's container uses the `cloudflare/cloudflared:2026.10.3` image, which con
 
 ![[Pasted image 20261208155736.png]]
 
-The dashboard shows that every tunnel forwards traffic to Traefik, which then routes each request to the correct Service in the cluster.
-
+The dashboard shows that every tunnel forwards traffic to Traefik, which then routes each request to the correct Service in the cluster. TLS is terminated by the tunnel.
 
 ### Private access
 
