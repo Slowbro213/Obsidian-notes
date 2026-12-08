@@ -8,20 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "020dae942d055859",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Projects/homelab/NixOS/Kubernetes Setup.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Kubernetes Setup"
-            }
-          },
-          {
             "id": "f665b98aebde5a88",
             "type": "leaf",
             "state": {
@@ -35,8 +21,7 @@
               "title": "Networking and Access"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -225,6 +210,17 @@
   },
   "active": "f665b98aebde5a88",
   "lastOpenFiles": [
+    "Pasted image 20261208162437.png",
+    "Pasted image 20261208162300.png",
+    "Pasted image 20261208161404.png",
+    "Pasted image 20261208155736.png",
+    "Pasted image 20261208155613.png",
+    "Pasted image 20261208141846.png",
+    "Pasted image 20261208141831.png",
+    "Pasted image 20261208141811.png",
+    "Pasted image 20261208141728.png",
+    "Pasted image 20261208141658.png",
+    "Pasted image 20261208141640.png",
     "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.6e680e3c333d",
     "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.a8f61228434a",
     "Projects/homelab/Kubernetes/Networking and Access.md.tmp.12206.c8455ba61c4b",
@@ -238,17 +234,7 @@
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.b03124528580",
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.fa10c0d192aa",
     "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.621b4ae6b1c5",
-    "Projects/homelab/Kubernetes/Persistent Volumes.md.tmp.27347.3b607f25d4f1",
     "Projects/homelab/NixOS/Kubernetes Setup.md",
-    "Pasted image 20261205160818.png",
-    "Pasted image 20261205144630.png",
-    "Pasted image 20261205144610.png",
-    "Pasted image 20261205144525.png",
-    "Pasted image 20261205144455.png",
-    "Pasted image 20261205144435.png",
-    "Pasted image 20261205144329.png",
-    "Pasted image 20261205144026.png",
-    "Pasted image 20261205144003.png",
     "Projects/homelab/NixOS/Laptop Configuration.md",
     "Projects/homelab/NixOS/Common Configuration.md",
     "Projects/homelab/NixOS/Performance.md",
@@ -256,7 +242,6 @@
     "Projects/homelab/NixOS/Secrets Management.md",
     "Projects/homelab/NixOS/Hosts.md",
     "Projects/homelab/NixOS/Networking.md",
-    "Pasted image 20261205092150.png",
     "Demos/homelab/NixOS Secrets Management Demo.md",
     "Projects/homelab/Kubernetes.md",
     "Projects/homelab/Project Layout.md",
