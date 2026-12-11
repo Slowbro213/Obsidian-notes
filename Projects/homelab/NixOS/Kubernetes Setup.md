@@ -5,7 +5,7 @@ Here I will talk about how I'm using NixOS to set up a working Kubernetes cluste
 `k3s`, luckily for me, is a first-class module in NixOS, meaning that setting up a k3s control plane is as easy as writing the following config:
 
 `modules/k3s-server.nix`
-![[Pasted image 20261014210515.png]]
+![[Pasted image 20261211093959.png]]
 
 Apart from the extra flags, the rest is actually very simple:
 
@@ -67,6 +67,26 @@ So all clients that send requests to the server using names or IP addresses pres
 `--node-label=node.longhorn.io/create-default-disk=true` is a bit more complicated, as it requires cooperation with another config within the Kubernetes configs, namely the Longhorn config. In short, Longhorn provides distributed block storage, which can be used in combination with Kubernetes Persistent Volumes so that stateful workloads such as a database can get resilient and reliable storage. For this project, `create-default-disk-labeled-nodes=true` has been set for Longhorn, which will cause it to create default disks only on nodes that contain the label `node.longhorn.io/create-default-disk=true`. This line sets that label. Some nodes might not need this label (such as a compute-only node; I have many future plans), which is why default disk creation is an opt-in feature for our cluster.
 
 `--secrets-encryption` encrypts Kubernetes secrets at rest. The default is just base64 encoding. Although I doubt I will ever need it in the future (this protects against things like stolen backups), I aim for my cluster to be as close to a production-level cluster as possible within reasonable limits, and this line is a fairly easy way to close that gap.
+
+```nix
+  sops.secrets."vault-kms/access-key-id".sopsFile = ../secrets/vault-kms.yaml;
+  sops.secrets."vault-kms/secret-access-key".sopsFile = ../secrets/vault-kms.yaml;
+  sops.templates."vault-kms-credentials.yaml".content = ''
+    apiVersion: v1
+    kind: Secret
+    metadata:
+      name: vault-kms-credentials
+      namespace: vault
+    type: Opaque
+    stringData:
+      AWS_ACCESS_KEY_ID: "${config.sops.placeholder."vault-kms/access-key-id"}"
+      AWS_SECRET_ACCESS_KEY: "${config.sops.placeholder."vault-kms/secret-access-key"}"
+  '';
+  services.k3s.manifests.vault-kms-credentials.source =
+    config.sops.templates."vault-kms-credentials.yaml".path;
+```
+
+The above configuration creates a k8s secret directly from Nix. The first two lines declare two secrets and which file they come from. Then a file is declared which directly uses these secrets. This file is evaluated by nix and the secret is replaced with a placeholder. The placeholder is then replaced by sops-nix with the actual decrypted value of the secret at activation time. k3s is then informed that the manifest for a resource can be found on the path in which the decrypted manifest file ends up in. This secret is important Secrets Management within Kubernetes.
 
 Now that the `k3s` configs for the server are done, we have:
 
