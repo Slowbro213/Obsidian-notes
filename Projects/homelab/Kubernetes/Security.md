@@ -54,7 +54,7 @@ The entire file is simply labeling different namespaces with things it needs for
 
 ### Kyverno
 
-With Kyverno i can write ClusterPolicy objects which depending on the setup can enforce and stop dangerous pods from ever being created. The rules can either:
+With Kyverno i can write ClusterPolicy objects which depending on the setup can enforce and stop dangerous pods from ever being created. You've probably seen parts of yaml definitions where i have specified things like resource limits and what not. That's because largely speaking Kyverno wont let Pods or Workloads without those specified. The rules can either:
 
 - Validate an object, with a validation either rejecting the object entirely or just warning that it doesnt hold to the rule.
 - Mutate an object, which changes its definition before its created
