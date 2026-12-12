@@ -11,14 +11,14 @@
             "id": "f665b98aebde5a88",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "markdown",
               "state": {
-                "aFile": "Projects/homelab/Kubernetes/Security.md",
-                "bFile": "Projects/homelab/Kubernetes/Security.md",
-                "aRef": ""
+                "file": "Projects/homelab/NixOS/Secrets Management.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "diff",
-              "title": "Diff: Security  (Working Tree)"
+              "icon": "lucide-file",
+              "title": "Secrets Management"
             }
           }
         ]

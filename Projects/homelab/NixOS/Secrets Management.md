@@ -14,10 +14,10 @@ The general flow for this is:
 
 - Write `.sops.yaml` to provide `sops` with information on where the YAML file(s) containing secrets are and who should see them
 - Write the secrets for each recipient using their respective public keys
-- Set up NixOS configurations for each node with `sops` and `age` properly configured
+- Set up NixOS definitions for each node with `sops` and `age` properly configured
 - Reference secrets in these configurations for your use cases
 - Build each configuration and install it on its respective node
-- Secrets are decrypted at activation (on every boot and every `nixos-rebuild switch`) within each node and can then be read securely by other processes
+- Secrets are decrypted at activation (on every boot and every `nixos-rebuild switch`) within each node at `/run/secrets` (a temps on RAM) and can then be read securely by other processes (usually only by the root user)
 
 From this flow, it should be clear that secrets never exist in plaintext except on the nodes themselves or while being edited on the workstation machine.
 
